@@ -2,7 +2,11 @@
 
 Holder bubble map for any Solana or pump.fun token. Shows who holds the supply and which top holders are linked to each other, as an interactive page you can open in your browser.
 
-[![npm version](https://img.shields.io/npm/v/solana-bubble-map?color=14f195)](https://www.npmjs.com/package/solana-bubble-map) [![npm downloads](https://img.shields.io/npm/dm/solana-bubble-map)](https://www.npmjs.com/package/solana-bubble-map) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/solana-bubble-map/)
+[![npm version](https://img.shields.io/npm/v/solana-bubble-map?color=14f195)](https://www.npmjs.com/package/solana-bubble-map) [![npm downloads](https://img.shields.io/npm/dm/solana-bubble-map)](https://www.npmjs.com/package/solana-bubble-map) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/solana-bubble-map/) [![CI](https://github.com/blixtrade/solana-bubble-map/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/solana-bubble-map/actions/workflows/test.yml) [![Good first issues](https://img.shields.io/github/issues/blixtrade/solana-bubble-map/good%20first%20issue?label=good%20first%20issues&color=7c3aed)](https://github.com/blixtrade/solana-bubble-map/labels/good%20first%20issue)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="solana-bubble-map terminal demo" width="820">
+</p>
 
 > Free and open source, part of the [Blix Trade](https://github.com/blixtrade) toolkit. For the live version with AI ratings on every coin, wallet tracking and one-click trading at 0% fees, see **[BLIX, the Solana memecoin terminal](https://blixvip.com/memecoin-analytics?utm_source=github&utm_medium=readme&utm_campaign=solana-bubble-map)**.
 
