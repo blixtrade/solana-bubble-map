@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="342" viewBox="0 0 820 342" role="img" aria-label="blixtrade/solana-bubble-map — Holder cluster &amp; shared-funder bubble map">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="342" rx="12" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <rect width="820" height="36" rx="12" fill="#161b26"/>
+  <rect y="24" width="820" height="12" fill="#161b26"/>
+  <circle cx="20" cy="18" r="5.5" fill="#ef4444"/>
+  <circle cx="38" cy="18" r="5.5" fill="#f59e0b"/>
+  <circle cx="56" cy="18" r="5.5" fill="#22c55e"/>
+  <text x="410" y="22" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">blixtrade/solana-bubble-map — Holder cluster &amp; shared-funder bubble map</text>
+  <text x="22" y="68" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="700">$&#160;npx&#160;-y&#160;solana-bubble-map&#160;9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump</text>
+  <text x="22" y="90" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">DacityCoin&#160;(DCTY)&#160;&#160;9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump</text>
+  <text x="22" y="112" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">Top&#160;10&#160;wallets&#160;12.8%&#160;&#160;·&#160;&#160;largest&#160;wallet&#160;1.6%&#160;&#160;·&#160;&#160;in&#160;pools&#160;1.7%&#160;&#160;·&#160;&#160;38,541&#160;holders</text>
+  <text x="22" y="134" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13"></text>
+  <text x="22" y="156" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">&#160;&#160;#&#160;&#160;Holder&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Share&#160;&#160;Group&#160;&#160;&#160;&#160;&#160;Funded&#160;by</text>
+  <text x="22" y="178" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">&#160;&#160;1&#160;&#160;Pump&#160;Fun&#160;AMM&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1.68%&#160;&#160;pool</text>
+  <text x="22" y="200" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">&#160;&#160;2&#160;&#160;BDZnR…N6Fs2&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1.59%&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;too&#160;active&#160;to&#160;trace</text>
+  <text x="22" y="222" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">&#160;&#160;3&#160;&#160;5gr29…oTbEK&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1.58%&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5ndLn…oHEPs</text>
+  <text x="22" y="244" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">&#160;&#160;4&#160;&#160;6Jh3y…jCHjK&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1.50%&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5tzFk…vuAi9</text>
+  <text x="22" y="266" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">&#160;&#160;5&#160;&#160;EPuq2…aRyfm&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1.35%&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;too&#160;active&#160;to&#160;trace</text>
+  <text x="22" y="288" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">&#160;&#160;6&#160;&#160;GFEiw…L8mRs&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1.27%&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;too&#160;active&#160;to&#160;trace</text>
+</svg>
