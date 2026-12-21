@@ -6,6 +6,13 @@ import { c, footer, isAddress, main, pad, parseArgs, short, table } from "../lib
 import { buildClusters, fetchHolders, sharedBusyFunders, summarize, traceFunders } from "../lib/holders.js";
 import { renderHtml } from "../lib/render.js";
 
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+  const { readFileSync: _rfs } = await import("node:fs");
+  const { version: _v } = JSON.parse(_rfs(new URL("../package.json", import.meta.url), "utf8"));
+  console.log(_v);
+  process.exit(0);
+}
+
 const HELP = `solana-bubble-map: holder bubble map for any Solana token
 
 Usage:
