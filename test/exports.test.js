@@ -22,3 +22,13 @@ test("CLI --version and -v print package version", () => {
     assert.equal(r.stdout.trim(), version);
   }
 });
+
+test("toCsv exports holder ranks, clusters, and funders cleanly", async () => {
+  const { toCsv } = await import("../lib/holders.js");
+  const csv = toCsv([{ rank: 1, owner: "Wallet1", label: 'LP, "Pool"', pct: 12.3456, kind: "AMM", cluster: 2, insider: true, funder: "Funder1" }]);
+  const lines = csv.split("\n");
+  assert.equal(lines.length, 2);
+  assert.equal(lines[0], "rank,owner,label,pct,kind,cluster,insider,funder");
+  assert.ok(lines[1].includes('"LP, ""Pool"""'));
+  assert.ok(lines[1].includes("12.3456,AMM,2,true,Funder1"));
+});

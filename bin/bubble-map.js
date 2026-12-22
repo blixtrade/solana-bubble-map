@@ -3,7 +3,7 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawn } from "node:child_process";
 import { c, footer, isAddress, main, pad, parseArgs, short, table } from "../lib/core.js";
-import { buildClusters, fetchHolders, sharedBusyFunders, summarize, traceFunders } from "../lib/holders.js";
+import { buildClusters, fetchHolders, sharedBusyFunders, summarize, toCsv, traceFunders } from "../lib/holders.js";
 import { renderHtml } from "../lib/render.js";
 
 if (process.argv.includes("--version") || process.argv.includes("-v")) {
@@ -28,6 +28,7 @@ Options:
                  wallet (an exchange, an app or a distributor)
   --open         Open the page in your browser when done
   --json         Print the data as JSON instead of writing a page
+  --csv          Print top holders and cluster groups as RFC 4180 CSV
   --help         Show this help
 
 Environment:
@@ -35,12 +36,12 @@ Environment:
 `;
 
 main(async () => {
-  const args = parseArgs(process.argv.slice(2), { booleans: ["open", "json", "help", "group-busy"] });
+  const args = parseArgs(process.argv.slice(2), { booleans: ["open", "json", "csv", "help", "group-busy"] });
   const mint = args._[0];
   if (args.help || !mint) { console.log(HELP); process.exit(mint || args.help ? 0 : 1); }
   if (!isAddress(mint)) throw new Error(`"${mint}" is not a Solana address.`);
   const top = Math.max(5, Math.min(20, Number(args.top) || 20));
-  const log = args.json ? () => {} : (s) => console.error(s);
+  const log = args.json || args.csv ? () => {} : (s) => console.error(s);
 
   log(c.dim(`Loading top ${top} holders…`));
   const data = await fetchHolders(mint, top);
@@ -59,6 +60,7 @@ main(async () => {
   const result = { ...data, links, clusters, summary, sharedBusy, generatedAt: new Date().toISOString() };
 
   if (args.json) { console.log(JSON.stringify(result, null, 2)); return; }
+  if (args.csv) { console.log(toCsv(data.holders)); return; }
 
   console.log(`\n${c.bold(`${data.name} (${data.symbol})`)}  ${c.dim(mint)}`);
   console.log(

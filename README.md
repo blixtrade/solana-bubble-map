@@ -93,6 +93,7 @@ Options:
                  wallet (an exchange, an app or a distributor)
   --open         Open the page in your browser when done
   --json         Print the data as JSON instead of writing a page
+  --csv          Print top holders and cluster groups as RFC 4180 CSV
   --help         Show this help
 
 Environment:
@@ -132,6 +133,9 @@ Pull requests are welcome, and first-timers are too. Pick an issue labelled [goo
 |---|---|
 | [pump-fun-tracker](https://github.com/blixtrade/pump-fun-tracker) | Every new pump.fun launch on Solana, live in your terminal, the moment it is created. |
 | [solana-rug-checker](https://github.com/blixtrade/solana-rug-checker) | Rug pull scanner for Solana and pump.fun tokens. |
+| [bnb-rug-checker](https://github.com/blixtrade/bnb-rug-checker) | Rug pull & honeypot scanner for BNB Smart Chain (BSC / BEP-20) and Four.meme. |
+| [robinhood-rug-checker](https://github.com/blixtrade/robinhood-rug-checker) | Rug pull & bytecode scanner for Robinhood Chain (Mainnet 4663 & Testnet 46630). |
+| [multichain-rug-checker](https://github.com/blixtrade/multichain-rug-checker) | Universal 15+ chain rug scanner (ETH, BNB, Base, Arbitrum, Robinhood, Solana, Sui, TON). |
 | [solana-memecoin-screener](https://github.com/blixtrade/solana-memecoin-screener) | Screen trending, new and boosted Solana memecoins from the terminal. |
 | [solana-wallet-tracker](https://github.com/blixtrade/solana-wallet-tracker) | Follow any Solana wallets and see every memecoin buy and sell they make: token, size in SOL and USD, and a Solscan link. |
 | [solana-pnl-tracker](https://github.com/blixtrade/solana-pnl-tracker) | Profit and loss for any Solana wallet's memecoin trades, worked out from its on-chain transactions. |
@@ -152,7 +156,7 @@ This is research software, not financial advice. Memecoins are extremely volatil
 import { fetchHolders, buildClusters, summarize } from "solana-bubble-map";
 
 const { holders } = await fetchHolders("<mint>", 20);
-const clusters = buildClusters(holders);
+const { clusters } = buildClusters(holders);
 console.log(summarize(holders, clusters));
 ```
 
