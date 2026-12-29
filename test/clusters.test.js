@@ -70,3 +70,67 @@ test("high-activity funders can be grouped on request and are reported otherwise
   assert.equal(buildClusters(make(), new Set(["CEX"]), { includeBusy: true }).clusters.length, 1);
   assert.deepEqual(sharedBusyFunders(make(), new Set(["CEX"])), [{ funder: "CEX", wallets: 2, pct: 8 }]);
 });
+
+test("merges multiple token accounts owned by the same wallet and reports summed share", async () => {
+  const { fetchHolders, mergeByOwner } = await import("../lib/holders.js");
+  assert.equal(typeof mergeByOwner, "function");
+
+  const merged = mergeByOwner([
+    { owner: "WALLET_A", address: "ACCT_A1", uiAmount: 400, pct: 4, insider: false },
+    { owner: "WALLET_B", address: "ACCT_B1", uiAmount: 700, pct: 7, insider: false },
+    { owner: "WALLET_A", address: "ACCT_A2", uiAmount: 500, pct: 5, insider: true },
+  ]);
+  assert.equal(merged.length, 2);
+  const walletA = merged.find((h) => h.owner === "WALLET_A");
+  assert.equal(walletA.address, "ACCT_A1");
+  assert.equal(walletA.uiAmount, 900);
+  assert.equal(walletA.pct, 9);
+  assert.equal(walletA.insider, true);
+
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const u = String(url);
+    if (u.includes("api.rugcheck.xyz")) {
+      return new Response(JSON.stringify({
+        tokenMeta: { name: "TestToken", symbol: "TST" },
+        token: { supply: "10000", decimals: 0 },
+        totalHolders: 3,
+        topHolders: [
+          { owner: "WALLET_A", address: "ACCT_A1", uiAmount: 400, pct: 4, insider: false },
+          { owner: "WALLET_B", address: "ACCT_B1", uiAmount: 700, pct: 7, insider: false },
+          { owner: "WALLET_A", address: "ACCT_A2", uiAmount: 500, pct: 5, insider: true },
+        ],
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    const body = JSON.parse(opts.body);
+    if (body.method === "getTokenSupply") {
+      return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: { value: { uiAmountString: "10000" } } }), { status: 200 });
+    }
+    if (body.method === "getMultipleAccounts") {
+      return new Response(JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        result: {
+          value: [
+            { data: { parsed: { info: { mint: "MINT1", owner: "WALLET_A", tokenAmount: { uiAmountString: "400" } } } } },
+            { data: { parsed: { info: { mint: "MINT1", owner: "WALLET_B", tokenAmount: { uiAmountString: "700" } } } } },
+            { data: { parsed: { info: { mint: "MINT1", owner: "WALLET_A", tokenAmount: { uiAmountString: "500" } } } } },
+          ],
+        },
+      }), { status: 200 });
+    }
+    throw new Error("unexpected fetch: " + u);
+  };
+  try {
+    const { holders } = await fetchHolders("MINT1", 20);
+    assert.equal(holders.length, 2);
+    assert.equal(holders[0].owner, "WALLET_A");
+    assert.equal(holders[0].account, "ACCT_A1");
+    assert.equal(holders[0].amount, 900);
+    assert.equal(holders[0].pct, 9);
+    assert.equal(holders[0].insider, true);
+    assert.equal(summarize(holders, []).largestWalletPct, 9);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
