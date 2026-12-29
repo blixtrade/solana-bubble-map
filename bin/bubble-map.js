@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { c, footer, isAddress, main, pad, parseArgs, short, table } from "../lib/core.js";
 import { buildClusters, fetchHolders, sharedBusyFunders, summarize, toCsv, traceFunders } from "../lib/holders.js";
 import { renderHtml } from "../lib/render.js";
+import { HOLDER_WIDTH, holderCell } from "../lib/format.js";
 
 if (process.argv.includes("--version") || process.argv.includes("-v")) {
   const { readFileSync: _rfs } = await import("node:fs");
@@ -68,10 +69,10 @@ main(async () => {
     (data.totalHolders != null ? `  ·  ${Number(data.totalHolders).toLocaleString()} holders` : "") + "\n",
   );
   table(
-    [{ title: "#", width: 3, right: true }, { title: "Holder", width: 24 }, { title: "Share", width: 7, right: true }, { title: "Group", width: 8 }, { title: "Funded by", width: 30 }],
+    [{ title: "#", width: 3, right: true }, { title: "Holder", width: HOLDER_WIDTH }, { title: "Share", width: 7, right: true }, { title: "Group", width: 8 }, { title: "Funded by", width: 30 }],
     data.holders.map((h) => [
       h.rank,
-      h.label || short(h.owner, 5) + (h.insider ? " *" : ""),
+      holderCell(h),
       h.pct.toFixed(2) + "%",
       h.kind === "AMM" ? c.dim("pool") : h.cluster ? c.yellow("group " + h.cluster) : "",
       h.funder ? short(h.funder, 5) + (busy.has(h.funder) ? c.dim(" (busy)") : "") : c.dim(h.funderNote || ""),
