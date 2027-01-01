@@ -1,6 +1,6 @@
 {
   "name": "solana-bubble-map",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Holder bubble map for any Solana or pump.fun token: top holders sized by supply share, with linked wallets grouped by shared funder.",
   "type": "module",
   "bin": {
